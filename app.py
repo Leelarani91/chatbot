@@ -24,98 +24,204 @@ st.set_page_config(
 )
 
 # ---------------------------------------
-# 3. Custom CSS Design
+# 3. Attractive UI Design
 # ---------------------------------------
 
 st.markdown("""
 <style>
 
-/* Main background */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Main Application */
 .stApp {
-    background: linear-gradient(135deg, #10172a, #172554, #312e81);
-    color: white;
+    background: linear-gradient(135deg, #f5f3ff, #eef2ff, #fdf2f8);
+    color: #25234a;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* Main heading */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+/* Main Heading */
 .main-title {
     text-align: center;
-    font-size: 42px;
+    font-size: 46px;
     font-weight: 800;
-    color: #ffffff;
-    padding: 10px;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg, #6366f1, #9333ea, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 15px 5px 5px 5px;
 }
 
 .subtitle {
     text-align: center;
-    color: #c7d2fe;
-    font-size: 16px;
-    margin-bottom: 25px;
-}
-
-/* Chat messages */
-[data-testid="stChatMessage"] {
-    background-color: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 18px;
-    padding: 15px;
-    margin-bottom: 12px;
+    color: #77749b;
+    font-size: 15px;
+    margin-bottom: 30px;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #111827, #312e81);
+    background: linear-gradient(180deg, #312e81, #4338ca, #6d28d9);
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMetric"] {
+    background: rgba(255,255,255,0.13);
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* Sidebar Divider */
+[data-testid="stSidebar"] hr {
+    border-color: rgba(255,255,255,0.25);
+}
+
+/* Chat Messages */
+[data-testid="stChatMessage"] {
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #e3e0f7;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 18px rgba(79,70,229,0.07);
+    transition: all 0.3s ease;
+}
+
+[data-testid="stChatMessage"]:hover {
+    box-shadow: 0 8px 24px rgba(79,70,229,0.13);
+    transform: translateY(-2px);
+}
+
+[data-testid="stChatMessage"] p {
+    color: #29264d;
+    line-height: 1.7;
+}
+
+/* Chat Input */
+[data-testid="stChatInput"] {
+    background: white;
+    border: 2px solid #ddd6fe;
+    border-radius: 18px;
+    box-shadow: 0 6px 25px rgba(99,102,241,0.12);
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139,92,246,0.13);
 }
 
 /* Buttons */
 .stButton > button {
     width: 100%;
-    border-radius: 12px;
-    border: 1px solid #818cf8;
-    background-color: #3730a3;
+    min-height: 45px;
+    border-radius: 14px;
+    border: 1px solid #c4b5fd;
+    background: linear-gradient(110deg, #6366f1, #9333ea);
     color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
     font-weight: 600;
-    padding: 10px;
-    transition: 0.3s;
+    padding: 10px 15px;
+    box-shadow: 0 5px 12px rgba(99,102,241,0.18);
+    transition: all 0.3s ease;
 }
 
 .stButton > button:hover {
-    background-color: #6366f1;
+    background: linear-gradient(110deg, #4f46e5, #7e22ce);
     color: white;
-    border-color: #a5b4fc;
+    border-color: #8b5cf6;
+    box-shadow: 0 8px 18px rgba(99,102,241,0.3);
+    transform: translateY(-2px);
 }
 
-/* Chat input */
-[data-testid="stChatInput"] {
-    border-radius: 15px;
-}
-
-/* Welcome cards */
+/* Welcome Cards */
 .welcome-card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 18px;
-    padding: 20px;
+    background: linear-gradient(145deg, #ffffff, #f5f3ff);
+    border: 1px solid #e5ddff;
+    border-radius: 22px;
+    padding: 25px 18px;
     text-align: center;
-    margin-bottom: 12px;
-    min-height: 115px;
+    margin-bottom: 15px;
+    min-height: 135px;
+    box-shadow: 0 8px 25px rgba(99,102,241,0.08);
+    transition: all 0.3s ease;
+}
+
+.welcome-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(99,102,241,0.17);
+    border-color: #a78bfa;
 }
 
 .welcome-card h3 {
-    color: #c4b5fd;
-    font-size: 19px;
+    color: #6d28d9;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 .welcome-card p {
-    color: #e0e7ff;
+    color: #77749b;
     font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Metrics */
+[data-testid="stMetric"] {
+    background: linear-gradient(135deg, #ffffff, #f5f3ff);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid #e5ddff;
+    box-shadow: 0 4px 15px rgba(99,102,241,0.07);
+}
+
+/* Dividers */
+.stApp hr {
+    border-color: #ddd6fe;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 /* Footer */
 .footer {
     text-align: center;
-    color: #c7d2fe;
+    color: #77749b;
     font-size: 13px;
-    padding: 20px;
+    padding: 25px 10px;
+    margin-top: 30px;
+    border-top: 1px solid #ddd6fe;
+}
+
+/* Spinner */
+.stSpinner > div {
+    border-top-color: #8b5cf6 !important;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+
+    .main-title {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .welcome-card {
+        padding: 15px 10px;
+        min-height: 110px;
+    }
+
 }
 
 </style>
@@ -226,7 +332,7 @@ st.divider()
 if not st.session_state.messages:
 
     st.markdown(
-        "<h2 style='text-align:center;color:#ffffff;'>"
+        "<h2 style='text-align:center;color:#4338ca;'>"
         "What would you like to explore today? 🚀"
         "</h2>",
         unsafe_allow_html=True
@@ -237,6 +343,7 @@ if not st.session_state.messages:
     col1, col2, col3 = st.columns(3)
 
     with col1:
+
         st.markdown("""
         <div class="welcome-card">
         <h3>💻 Coding</h3>
@@ -249,6 +356,7 @@ if not st.session_state.messages:
             st.rerun()
 
     with col2:
+
         st.markdown("""
         <div class="welcome-card">
         <h3>🧠 Learning</h3>
@@ -261,6 +369,7 @@ if not st.session_state.messages:
             st.rerun()
 
     with col3:
+
         st.markdown("""
         <div class="welcome-card">
         <h3>💡 Creativity</h3>
